@@ -1,0 +1,88 @@
+9xdriversbkp 1.2.0-rc1 - static executable audit
+Size in bytes: 86528
+SHA-256: ad023731070811115b37d9aef62001548e8c1d4bde687588d2b4eb9ac0985e68
+Format: PE32 Intel i386 Windows GUI. OS and subsystem versions: 4.0.
+DLL characteristics: 0. Stack reserve and commit: 262144 bytes.
+Relocations present. No TLS, CLR, load configuration or delay imports.
+No C runtime imports, Unicode W imports or decorated import names.
+No CMOV, MMX/SSE registers, BSWAP, CPUID, RDTSC or PAUSE found in disassembly.
+PE timestamp: zero.
+Icon: RT_GROUP_ICON 101, RT_ICON 1, bitmap and group match the supplied ICO.
+
+Imported DLLs and symbols:
+advapi32.dll
+  RegCloseKey
+  RegEnumKeyA
+  RegOpenKeyExA
+  RegQueryValueExA
+
+gdi32.dll
+  GetStockObject
+
+kernel32.dll
+  CloseHandle
+  CreateDirectoryA
+  CreateFileA
+  CreateThread
+  DeleteFileA
+  ExitProcess
+  FindClose
+  FindFirstFileA
+  FindNextFileA
+  FlushFileBuffers
+  GetCommandLineA
+  GetFileAttributesA
+  GetFileSize
+  GetFileTime
+  GetFullPathNameA
+  GetLastError
+  GetLocalTime
+  GetModuleHandleA
+  GetProcessHeap
+  GetShortPathNameA
+  GetSystemDirectoryA
+  GetVersionExA
+  GetWindowsDirectoryA
+  HeapAlloc
+  HeapFree
+  InterlockedExchange
+  MoveFileA
+  ReadFile
+  SetErrorMode
+  SetFilePointer
+  SetFileTime
+  WriteFile
+
+ole32.dll
+  CoInitialize
+  CoTaskMemFree
+  CoUninitialize
+
+shell32.dll
+  SHBrowseForFolderA
+  SHGetPathFromIDListA
+
+user32.dll
+  AdjustWindowRect
+  CreateWindowExA
+  DefWindowProcA
+  DestroyWindow
+  DispatchMessageA
+  EnableWindow
+  GetMessageA
+  GetWindowTextA
+  GetWindowTextLengthA
+  IsDialogMessageA
+  LoadCursorA
+  LoadIconA
+  MessageBoxA
+  PostMessageA
+  PostQuitMessage
+  RegisterClassA
+  SendMessageA
+  SetWindowTextA
+  ShowWindow
+  TranslateMessage
+  UpdateWindow
+
+This static audit does not exercise the Windows 9x loader, GUI or devices.
