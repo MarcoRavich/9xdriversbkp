@@ -88,7 +88,7 @@ dis = subprocess.check_output([objdump,'-d',str(path)],text=True)
 assert not re.search(r'\b(?:cmov\w*|xmm\d+|ymm\d+|zmm\d+|mm[0-7]|bswap\w*|cpuid|rdtsc|pause)\b',dis,re.I)
 sha = hashlib.sha256(b).hexdigest()
 lines = [
-    '9xdriversbkp 1.2.0-rc1 - static executable audit',
+    '9xdriversbkp 1.2.0-rc2 - static executable audit',
     f'Size in bytes: {len(b)}', f'SHA-256: {sha}',
     'Format: PE32 Intel i386 Windows GUI. OS and subsystem versions: 4.0.',
     'DLL characteristics: 0. Stack reserve and commit: 262144 bytes.',

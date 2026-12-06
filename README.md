@@ -1,4 +1,4 @@
-9xdriversbkp 1.2.0-rc1
+9xdriversbkp 1.2.0-rc2
 
 Recover driver files from Windows 95, 98, 98 SE and Me installations. The portable Windows executable inventories driver groups, reconstructs the parts of INF packages it can resolve, and can archive selected legacy system drivers separately. Run `9xdriversbkp.exe` without arguments to open the English graphical interface.
 
@@ -8,19 +8,31 @@ Getting started
 
 1. Choose “Back up drivers from this PC or an offline source”. Set the destination to a separate folder such as `C:\DRVBAK`. Use a location outside the Windows tree, installation media and offline sources.
 2. Use “Scan / Preview” to view driver groups. Filter by class or reported provider and use Ctrl or Shift to select entries. A group can represent several devices sharing a class key. Running without a preview uses the active filters.
-3. In “Sources / Options”, optionally enable “Archive VMM32.VXD and IOSUBSYS drivers separately”. Select “Run”. “Cancel” stops copying while allowing the program to write reports and hash retained files.
+3. In “Sources / Options”, set “Archival snapshot” to “Driver files” or “Driver files and Windows INI files” if needed. Select “Run”. “Cancel” stops copying while allowing the program to write reports and hash retained files.
 4. Open the numbered result folder and read `STATUS.TXT`, `SUMMARY.TXT` and `FILES.CSV`. To verify a moved backup, select the entire numbered folder as Backup A.
 
 Archival snapshot
 
-The backup-only `/snapshot` option is off by default. It runs once per backup, independently of the selected devices. Every source below is relative to the selected Windows installation, including during offline recovery.
+By default a backup only reconstructs selected INF packages. Choose one of the following backup switches, or the corresponding entry in the graphical interface.
 
-| Source under Windows | Archived under the numbered result |
+| GUI selection | CLI switch | Additional files |
+| --- | --- | --- |
+| Off | Omit both switches | None |
+| Driver files | `/snapshot` | Driver files listed below |
+| Driver files and Windows INI files | `/snapshot-config` | Same drivers plus `SYSTEM.INI`, `WIN.INI` and `PROTOCOL.INI` when present in the selected Windows folder |
+
+All archived paths are relative to the selected Windows installation. For example, an offline source of `D:\COPY\WINDOWS` supplies files from that tree. Each file retains its relative path under `SNAPSHOT\`.
+
+| Source | Files selected |
 | --- | --- |
-| `SYSTEM\VMM32.VXD` as one opaque file | `SNAPSHOT\SYSTEM\VMM32.VXD` |
-| Direct files matching `*.PDR`, `*.MPD` or `*.VXD` in `SYSTEM\IOSUBSYS` | `SNAPSHOT\SYSTEM\IOSUBSYS\<original name>` |
+| `SYSTEM\VMM32.VXD` | The entire file |
+| `SYSTEM\IOSUBSYS\` | Direct files ending in .PDR, .MPD, .VXD, .386, .SYS or .MIN |
+| `SYSTEM\VMM32\` | Direct .VXD and .386 files |
+| `SYSTEM\DRIVERS\` and `SYSTEM32\DRIVERS\` | Direct .SYS files |
 
-Extension matching ignores case. The collector skips subdirectories and other extensions. There is no wildcard path input. Missing VMM32.VXD, an unavailable IOSUBSYS folder, an eligible reparse point, or a failed copy produces a partial result. An existing, empty IOSUBSYS directory is valid. Earlier verified files survive a cancellation. A file that fails copying or verification is removed if the filesystem permits it.
+Extension matching ignores case. Collection skips nested directories. A missing VMM32.VXD or unavailable IOSUBSYS folder gives a partial result. The other driver folders and the three INIs can be absent on a particular installation. An access error, special file exclusion or failed copy is reported. INI files are kept verbatim for manual reference and may contain paths, network or application settings. The collector does not interpret their commands or look up referenced programs.
+
+If no driver group matches the selection, a requested snapshot still runs after source initialization. The result is partial (exit 2) and the summary shows zero selected packages. With snapshots off, an empty selection remains an error. Cancellation retains previously verified files. A file that fails copying or verification is removed if the filesystem permits it.
 
 Progress identifies the current file. FILES.CSV records snapshot entries with driver ID 0 and section SNAPSHOT. The summary counts archived files and failures. The portable manifest covers every retained snapshot file by relative path, size and SHA-256. Verification checks these files, including after relocation. Comparison reports differences in driver packages. Restore preparation stages only selected packages and available diagnostic reports. Snapshot files are never offered for automatic installation. The snapshot is a set of individual copies and does not freeze a running installation.
 
@@ -29,7 +41,7 @@ Command line
 ```bat
 9xdriversbkp.exe /list /out C:\INVENT
 9xdriversbkp.exe /backup /out C:\DRVBAK /snapshot /log C:\LOGS\backup01.txt
-9xdriversbkp.exe /backup /offline D:\COPY\WINDOWS /offline-os 98 /out E:\OFFBAK /snapshot
+9xdriversbkp.exe /backup /offline D:\COPY\WINDOWS /offline-os 98 /out E:\OFFBAK /snapshot-config
 9xdriversbkp.exe /backup /out E:\DRVBAK /media D:\WIN98 /ids 1,3
 9xdriversbkp.exe /verify /input C:\DRVBAK\BAK0001 /log C:\LOGS\verify01.txt
 9xdriversbkp.exe /compare /input C:\DRVBAK\BAK0001 /other C:\DRVBAK\BAK0002 /out C:\DIFF
@@ -81,6 +93,7 @@ The release ZIP contains the executable and its corresponding C sources, icon, b
 - [Host test results](TESTS.TXT)
 - [Executable checksum](SHA256SUMS)
 - [Release notes](CHANGELOG.md)
+- [Comparison with the Win32 reference implementation](docs/WIN32-REVIEW.md)
 - [Format references](docs/REFERENCES.md)
 
 License

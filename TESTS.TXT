@@ -1,14 +1,14 @@
-9xdriversbkp 1.2.0-rc1 - host test results
+9xdriversbkp 1.2.0-rc2 - host test results
 gcc (Debian 14.2.0-19) 14.2.0
 Native POSIX engine tests with simulated Win32 APIs, ASan and UBSan.
 ASAN_OPTIONS=detect_leaks=0
 
 test_core:
-PASS: 20061 assertions, including 20000 malformed-input cases.
+PASS: 20064 assertions, including 20000 malformed-input cases.
 
 
 test_integration:
-PASS: 56 integration assertions using mocked Win32/registry APIs.
+PASS: 55 integration assertions using mocked Win32/registry APIs.
 
 
 test_safety:
@@ -16,19 +16,19 @@ PASS: 23 safety assertions using mocked Win32/registry APIs.
 
 
 test_advanced:
-PASS: 104 advanced SHA-256/options/manifest/verify/compare/prepare assertions.
+PASS: 110 advanced SHA-256/options/manifest/verify/compare/prepare assertions.
 
 
 test_faults:
-PASS: 94 fault-injection/snapshot/alias/source-race/filter assertions.
+PASS: 147 fault-injection/snapshot/alias/source-race/filter assertions.
 
 
 test_formats:
-PASS: 35097 assertions, including 150 zlib cases, 10000 DEFLATE, 4000 CREG, 5000 CAB and 5000 manifest mutation cases.
+PASS: 35098 assertions, including 150 zlib cases, 10000 DEFLATE, 4000 CREG, 5000 CAB and 5000 manifest mutation cases.
 
 
 Host-only CAB interoperability:
 PASS: independent libarchive 3.7.4 read 4 CAB variants / 12 members byte-for-byte; corrupt checksum rejected.
 
-Passed 55435 C assertions with the sanitizers enabled.
+Passed 55497 C assertions with the sanitizers enabled.
 Not tested here: PE execution on Windows 9x, GUI, FAT and driver installation.

@@ -1,3 +1,11 @@
+1.2.0-rc2 (2026-12-06)
+
+- Extended optional snapshot coverage to VMM32 overrides, SYS drivers in both Windows driver directories and additional IOSUBSYS extensions. Added /snapshot-config for verbatim INI copies. Both modes support offline sources.
+- A requested snapshot can complete with a partial status when no driver groups match.
+- Added the DOS device name CLOCK$ to the path checks and reject the device file attribute in checked paths.
+- Consolidated report handling, work-folder finalization and manifest-based device selection. Preserved the recorded Enum/class origin even when a hardware ID is missing.
+- Replaced per-job and per-file transfer buffer allocation with one 16 KiB worker buffer for verified copies and hashing. See docs/WIN32-REVIEW.md for the comparison and scope decisions.
+
 1.2.0-rc1 (2026-12-04)
 
 - Renamed the application and executable to 9xdriversbkp. Adopted GPL-3.0-only for the distribution and retained the original MIT notice.
