@@ -1,17 +1,17 @@
-9xdriversbkp 1.2.0-rc2
+# 9xdriversbkp 1.2.0-rc2
 
 Recover driver files from Windows 95, 98, 98 SE and Me installations. The portable Windows executable inventories driver groups, reconstructs the parts of INF packages it can resolve, and can archive selected legacy system drivers separately. Run `9xdriversbkp.exe` without arguments to open the English graphical interface.
 
 This is a release candidate. The engine has been tested on Linux with simulated Win32 and registry APIs. The executable has been inspected statically. Operation on real or virtual Windows 9x and successful driver reinstallation still require testing.
 
-Getting started
+### Getting started
 
 1. Choose “Back up drivers from this PC or an offline source”. Set the destination to a separate folder such as `C:\DRVBAK`. Use a location outside the Windows tree, installation media and offline sources.
 2. Use “Scan / Preview” to view driver groups. Filter by class or reported provider and use Ctrl or Shift to select entries. A group can represent several devices sharing a class key. Running without a preview uses the active filters.
 3. In “Sources / Options”, set “Archival snapshot” to “Driver files” or “Driver files and Windows INI files” if needed. Select “Run”. “Cancel” stops copying while allowing the program to write reports and hash retained files.
 4. Open the numbered result folder and read `STATUS.TXT`, `SUMMARY.TXT` and `FILES.CSV`. To verify a moved backup, select the entire numbered folder as Backup A.
 
-Archival snapshot
+### Archival snapshot
 
 By default a backup only reconstructs selected INF packages. Choose one of the following backup switches, or the corresponding entry in the graphical interface.
 
@@ -36,7 +36,7 @@ If no driver group matches the selection, a requested snapshot still runs after 
 
 Progress identifies the current file. FILES.CSV records snapshot entries with driver ID 0 and section SNAPSHOT. The summary counts archived files and failures. The portable manifest covers every retained snapshot file by relative path, size and SHA-256. Verification checks these files, including after relocation. Comparison reports differences in driver packages. Restore preparation stages only selected packages and available diagnostic reports. Snapshot files are never offered for automatic installation. The snapshot is a set of individual copies and does not freeze a running installation.
 
-Command line
+### Command line
 
 ```bat
 9xdriversbkp.exe /list /out C:\INVENT
@@ -60,7 +60,7 @@ Use absolute paths and quote paths containing spaces. The program writes to repo
 | 5 | Invalid options, paths, selection or existing external log |
 | 6 | Unsupported host for live backup or inventory |
 
-Output and recovery
+### Output and recovery
 
 | Output | Contents |
 | --- | --- |
@@ -83,7 +83,7 @@ To stage a partial backup, first review the source reports, then use /prepare wi
 
 Limits include ANSI paths of up to 259 characters, an output base of up to 140 characters, 4,096 driver groups, 60,000 indexed Windows files and a 60,000-file manifest. The program checks existing reparse components and output aliases before use. Keep the source and output trees under your control throughout a run. Free space, removable media and concurrent path changes can affect results.
 
-Build and validation
+### Build and validation
 
 The release ZIP contains the executable and its corresponding C sources, icon, build scripts and tests. The Windows application requires no installer, Python, compiler runtime or .NET. Rebuild instructions and recorded checks are included below.
 
@@ -96,6 +96,9 @@ The release ZIP contains the executable and its corresponding C sources, icon, b
 - [Comparison with the Win32 reference implementation](docs/WIN32-REVIEW.md)
 - [Format references](docs/REFERENCES.md)
 
-License
+### License
 
-9xdriversbkp is distributed under the GNU General Public License, version 3 only (SPDX identifier GPL-3.0-only). The original MIT copyright and permission notice for DrvSave9x is retained. The program's license applies to the distributed software. Files recovered from a Windows installation or vendor media retain their own licensing terms. [LICENSE](LICENSE) and [third-party notices](THIRD-PARTY-NOTICES.txt).
+9xdriversbkp is distributed under the GNU General Public License, version 3 only (SPDX identifier GPL-3.0-only). The program's license applies to the distributed software. 
+Files recovered from a Windows installation or vendor media retain their own licensing terms. 
+
+[LICENSE](LICENSE) and [third-party notices](THIRD-PARTY-NOTICES.txt).
