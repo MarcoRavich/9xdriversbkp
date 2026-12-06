@@ -1,6 +1,7 @@
 Win32 reference review, 2026-12-06
 
-The comparison uses the supplied Win32.zip. Its SHA-256 is f67a865630300c7ad59c6cb83e0a420d3881e665215ecaa1317f3c8f628c5574. It contains Collect.c, Win32Drv.c, Win32Drv.h, WIN32.bat, WIN32DRV.EXE and README.md. The project link supplied with the archive was [WindowsDriverBackup by zezba9000](https://github.com/zezba9000/WindowsDriverBackup). A matching upstream commit and license could not be established. The archive contains no standalone license. This release implements the selected behaviors independently and includes no files from Win32.zip.
+The comparison uses the @zezba9000's [Windows Driver Backup \ Legacy Platform \ Win32](https://github.com/zezba9000/WindowsDriverBackup/tree/main/Legacy%20Platforms/Win32) git: it contains Collect.c, Win32Drv.c, Win32Drv.h, WIN32.bat, WIN32DRV.EXE and README.md. A matching upstream commit and license could not be established.
+This release implements the selected behaviors independently and includes no files from that git.
 
 The supplied PE identifies itself as an i386 Windows console application with subsystem version 4.0. Its README and OS-detection code target Windows 95/98/Me, NT 4.0 and Windows 2000. This assessment used the source and PE headers. Native execution of that binary was outside the checks performed here.
 
